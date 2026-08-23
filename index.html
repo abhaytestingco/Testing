@@ -3,72 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tutor Slot Finder</title>
+<title>Tutor Slot Finder — Requirement 1</title>
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f7f9fc;color:#243044;margin:0}
-.app{max-width:900px;margin:auto;padding:18px}.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin-bottom:16px}
-h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:0 0 6px}.help{color:#64748b;font-size:14px;line-height:1.5;margin-bottom:14px}
-.day{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:8px 0}.daytop{font-weight:700}.times{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
-input,select{font-size:16px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#334155}
-button{font-size:15px;font-weight:700;padding:11px 14px;border:0;border-radius:10px;cursor:pointer}.primary{background:#4f46e5;color:white}.secondary{background:#eef2f7;color:#334155}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.hidden{display:none}.status{margin-top:12px;padding:11px;border-radius:10px;background:#ecfdf5;color:#166534}
-.daytitle{font-weight:750;color:#475569;margin-top:14px}.tutorrow{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}
-.tutorrow label{width:100%;font-size:13px;color:#64748b;font-weight:650}.lesson{border:1px solid #dbe3ee;border-radius:11px;padding:13px;background:#fff;margin-bottom:8px}
-.confirm{margin-top:12px;padding:13px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:11px}
-@media(max-width:600px){.app{padding:12px}.actions button{width:100%}.times input{width:100%;box-sizing:border-box}.tutorrow select{min-width:70px}}
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#172033;font-family:system-ui,-apple-system,Segoe UI,sans-serif}.app{max-width:980px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:#667085}.top h1{margin:5px 0 6px;font-size:30px}.help{margin:0;color:#667085;line-height:1.5;font-size:14px}.badge{background:#e8eefc;color:#3157c7;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap}.card{background:#fff;border:1px solid #e1e6ef;border-radius:16px;padding:18px;box-shadow:0 3px 12px rgba(23,32,51,.05);margin-bottom:16px}.card h2{font-size:18px;margin:0 0 5px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.field label,.week label{display:block;font-size:12px;font-weight:800;color:#667085;margin-bottom:6px}.field input,.week input{width:100%;padding:11px 12px;border:1px solid #cbd3df;border-radius:9px;font-size:16px;background:#fff}.week{margin-top:18px;max-width:260px}.days{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.day{border:1px solid #e1e6ef;border-radius:12px;padding:14px}.day.active{border-color:#7d94df;background:#f8faff}.dayhead{display:flex;align-items:center;gap:9px;font-weight:800}.dayhead input{width:18px;height:18px}.date{font-size:12px;color:#667085;margin:4px 0 12px 27px}.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.times label{font-size:11px;font-weight:700;color:#667085}.times input{width:100%;margin-top:4px;padding:9px;border:1px solid #cbd3df;border-radius:8px;font-size:16px}.times input:disabled{background:#f1f3f6;color:#98a2b3}.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.primary{border:0;background:#3157c7;color:#fff;border-radius:10px;padding:12px 20px;font-weight:800;font-size:15px;cursor:pointer}.secondary{border:1px solid #cbd3df;background:#fff;color:#344054;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.message{font-size:14px;color:#667085}.message.ok{color:#18834b;font-weight:700}.note{font-size:12px;color:#7b8494;text-align:center;margin:12px 0}.summary{background:#f8fafc;border-radius:10px;padding:12px;margin-top:16px;font-size:13px;color:#475467}.summary b{color:#172033}@media(max-width:650px){.top{display:block}.badge{display:inline-block;margin-top:12px}.top h1{font-size:27px}.fields,.days{grid-template-columns:1fr}.card{padding:15px}.actions{flex-direction:column;align-items:stretch}.primary,.secondary{width:100%}.message{text-align:center}.week{max-width:none}}
 </style>
 </head>
 <body>
 <div class="app">
-<h1>Tutor Slot Finder</h1>
-<div class="help">Set your child's weekly availability and share a private tutor link.</div>
-
-<div id="parent" class="card">
-<h2>Student details</h2>
-<div class="help">These details appear on the tutor page.</div>
-<div class="times">
-<label>Child's name<br><input id="child" value="My Son"></label>
-<label>Subject<br><input id="subject" value="Tuition"></label>
+<header class="top"><div><div class="eyebrow">TUTOR SLOT FINDER</div><h1>Set weekly availability</h1><p class="help">Tell us when your son is available for online classes.</p></div><div class="badge">Requirement 1</div></header>
+<section class="card">
+<h2>Student details</h2><p class="help">These details will be used in the tutor booking flow later.</p>
+<div class="fields"><div class="field"><label for="child">Child's name</label><input id="child" value="My Son"></div><div class="field"><label for="subject">Subject</label><input id="subject" value="Tuition"></div></div>
+<div class="week"><label for="week">Week starting (Monday)</label><input id="week" type="date"></div>
+</section>
+<section class="card">
+<h2>Availability</h2><p class="help">Tick the days your son is available and enter the start and end time.</p>
+<div id="days" class="days"></div>
+<div id="summary" class="summary"></div>
+<div class="actions"><div id="message" class="message">Make your selections, then save.</div><button id="save" class="primary">Save availability</button></div>
+</section>
+<p class="note">Requirement 1 test version. Availability is currently saved on this device. Shared tutor access will be added in the next stage.</p>
 </div>
-<h2 style="margin-top:20px">Weekly availability</h2>
-<div id="days"></div>
-<div class="actions">
-<button id="save" class="primary">Save availability</button>
-<button id="preview" class="secondary">Preview tutor page</button>
-<button id="clear" class="secondary">Clear week</button>
-</div>
-<div id="links" class="status hidden"></div>
-</div>
-
-<div id="tutor" class="card hidden">
-<h2>Select a lesson time</h2>
-<div id="tutorIntro" class="help"></div>
-<div class="help">Choose any time within the child's availability. There is no fixed lesson duration.</div>
-<div id="tutorDays"></div>
-<div id="confirmation"></div>
-<div class="actions"><button id="back" class="secondary">Back</button></div>
-</div>
-</div>
-
 <script>
-const names=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-let data=names.map((name,i)=>({name,on:false,start:i<5?"16:00":"10:00",end:i<5?"20:00":"13:00"}));
-let tutorTimes={},booking=null;
-const KEY="tutor-slot-finder-v2";
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||"null");if(x){data=x.data||data;tutorTimes=x.tutorTimes||{};booking=x.booking||null;document.getElementById("child").value=x.child||"My Son";document.getElementById("subject").value=x.subject||"Tuition"}}catch(e){}}
-function save(){localStorage.setItem(KEY,JSON.stringify({data,tutorTimes,booking,child:document.getElementById("child").value,subject:document.getElementById("subject").value}))}
-function f12(t){let [h,m]=t.split(":").map(Number);let ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap}
-function to24(h,m,ap){h=+h;if(ap==="AM"&&h===12)h=0;if(ap==="PM"&&h!==12)h+=12;return String(h).padStart(2,"0")+":"+m}
-function parts(t){if(!t)return["","","AM"];let [h,m]=t.split(":").map(Number);return[String(h%12||12),String(m).padStart(2,"0"),h>=12?"PM":"AM"]}
-function picker(prefix,t){let p=parts(t),hs='<option value="">Hour</option>',ms='<option value="">Min</option>';for(let h=1;h<=12;h++)hs+=`<option ${p[0]==h?"selected":""} value="${h}">${String(h).padStart(2,"0")}</option>`;for(let m=0;m<60;m+=5){let v=String(m).padStart(2,"0");ms+=`<option ${p[1]==v?"selected":""} value="${v}">${v}</option>`}return `<select class="${prefix}h">${hs}</select>:<select class="${prefix}m">${ms}</select><select class="${prefix}a"><option ${p[2]=="AM"?"selected":""}>AM</option><option ${p[2]=="PM"?"selected":""}>PM</option></select>`}
-function renderDays(){let el=document.getElementById("days");el.innerHTML="";data.forEach((d,i)=>{let x=document.createElement("div");x.className="day";x.innerHTML=`<div class="daytop"><label><input class="on" type="checkbox" ${d.on?"checked":""}> ${d.name}</label></div><div class="times"><input class="st" type="time" value="${d.start}" ${d.on?"":"disabled"}><span>to</span><input class="en" type="time" value="${d.end}" ${d.on?"":"disabled"}></div>`;let c=x.querySelector(".on"),s=x.querySelector(".st"),e=x.querySelector(".en");c.onchange=()=>{d.on=c.checked;s.disabled=!d.on;e.disabled=!d.on;save()};s.onchange=()=>{d.start=s.value;save()};e.onchange=()=>{d.end=e.value;save()};el.appendChild(x)})}
-function active(){return data.filter(d=>d.on&&d.start<d.end)}
-function renderTutor(){let el=document.getElementById("tutorDays");el.innerHTML="";document.getElementById("tutorIntro").textContent=document.getElementById("child").value+" · "+document.getElementById("subject").value;active().forEach(d=>{let title=document.createElement("div");title.className="daytitle";title.textContent=d.name+" · Child available "+f12(d.start)+" – "+f12(d.end);el.appendChild(title);let row=document.createElement("div");row.className="tutorrow";row.innerHTML=`<label>Set tuition time</label><strong>Start</strong>${picker("sh",tutorTimes[d.name]?.start)}<strong>End</strong>${picker("eh",tutorTimes[d.name]?.end)}<button class="primary set">Set time</button>`;el.appendChild(row);row.querySelector(".set").onclick=()=>{let sv=to24(row.querySelector(".shh").value,row.querySelector(".shm").value,row.querySelector(".sha").value);let ev=to24(row.querySelector(".ehh").value,row.querySelector(".ehm").value,row.querySelector(".eha").value);if(!row.querySelector(".shh").value||!row.querySelector(".shm").value||!row.querySelector(".ehh").value||!row.querySelector(".ehm").value){alert("Please select both start and end times.");return}if(sv>=ev){alert("End time must be after start time.");return}if(sv<d.start||ev>d.end){alert("Choose a time within "+f12(d.start)+" – "+f12(d.end)+".");return}tutorTimes[d.name]={start:sv,end:ev};save();renderTutor();document.getElementById("confirmation").innerHTML=`<div class="confirm"><b>${d.name} tuition time set ✓</b><br>${f12(sv)} – ${f12(ev)}<br><small>You can now confirm this lesson below.</small></div>`};let lesson=document.createElement("div");lesson.className="lesson";let t=tutorTimes[d.name];lesson.innerHTML=t?`<b>${f12(t.start)} – ${f12(t.end)}</b><div class="actions"><button class="primary confirmBtn">Confirm lesson</button></div>`:`Set a tuition time above`;if(t)lesson.querySelector(".confirmBtn").onclick=()=>{booking={day:d.name,...t};save();document.getElementById("confirmation").innerHTML=`<div class="confirm"><b>Lesson confirmed ✓</b><br>${d.name}, ${f12(t.start)} – ${f12(t.end)}</div>`};el.appendChild(lesson)})}
-document.getElementById("save").onclick=()=>{if(!active().length){alert("Please select at least one available day.");return}save();let base=location.origin;document.getElementById("links").classList.remove("hidden");document.getElementById("links").innerHTML=`<b>Tutor link</b><br>${base}/t/son-weekly-availability-4821`;};
-document.getElementById("preview").onclick=()=>{document.getElementById("parent").classList.add("hidden");document.getElementById("tutor").classList.remove("hidden");renderTutor()};
-document.getElementById("back").onclick=()=>{document.getElementById("tutor").classList.add("hidden");document.getElementById("parent").classList.remove("hidden")};
-document.getElementById("clear").onclick=()=>{data.forEach(d=>d.on=false);tutorTimes={};booking=null;save();renderDays()};
-load();renderDays();if(location.pathname.startsWith("/t/")){document.getElementById("parent").classList.add("hidden");document.getElementById("tutor").classList.remove("hidden");renderTutor()}
+const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const KEY='tutor-slot-requirement-1';
+const $=id=>document.getElementById(id);
+function monday(){let d=new Date();let day=d.getDay();let diff=day===0?-6:1-day;d.setDate(d.getDate()+diff);return d.toISOString().slice(0,10)}
+let state={week:monday(),child:'My Son',subject:'Tuition',days:names.map(n=>({name:n,on:false,start:'16:00',end:'18:00'}))};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)state={...state,...saved}}catch(e){}
+$('week').value=state.week;$('child').value=state.child;$('subject').value=state.subject;
+function dateFor(i){const d=new Date(state.week+'T00:00:00');d.setDate(d.getDate()+i);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+function render(){const el=$('days');el.innerHTML='';state.days.forEach((d,i)=>{const box=document.createElement('div');box.className='day'+(d.on?' active':'');box.innerHTML=`<div class="dayhead"><input type="checkbox" ${d.on?'checked':''}><span>${d.name}</span></div><div class="date">${dateFor(i)}</div><div class="times"><label>Start<input class="start" type="time" value="${d.start}" ${d.on?'':'disabled'}></label><label>End<input class="end" type="time" value="${d.end}" ${d.on?'':'disabled'}></label></div>`;const cb=box.querySelector('input[type=checkbox]'),st=box.querySelector('.start'),en=box.querySelector('.end');cb.onchange=()=>{d.on=cb.checked;st.disabled=!d.on;en.disabled=!d.on;box.classList.toggle('active',d.on);renderSummary()};st.onchange=()=>{d.start=st.value;renderSummary()};en.onchange=()=>{d.end=en.value;renderSummary()};el.appendChild(box)});renderSummary()}
+function renderSummary(){const active=state.days.filter(d=>d.on);$('summary').innerHTML=active.length?`<b>${active.length} day${active.length>1?'s':''} selected:</b> `+active.map(d=>`${d.name} ${d.start}–${d.end}`).join(' · '):'No days selected yet.'}
+$('week').onchange=()=>{state.week=$('week').value;render()};$('child').oninput=e=>state.child=e.target.value;$('subject').oninput=e=>state.subject=e.target.value;
+$('save').onclick=()=>{if(!state.days.some(d=>d.on)){alert('Please select at least one available day.');return}for(const d of state.days){if(d.on&&(!d.start||!d.end||d.start>=d.end)){alert(`Please check ${d.name}: end time must be after start time.`);return}}localStorage.setItem(KEY,JSON.stringify(state));$('message').textContent='✓ Availability saved on this device';$('message').className='message ok'};
+render();
 </script>
 </body>
 </html>
